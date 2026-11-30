@@ -41,8 +41,9 @@ max_open_prs:
 ready_signal:
   how: "Post the awaiting-review label when you open the PR (directly or by a comment line `awaiting-review`) and again after each review round. CODEOWNERS requests the roadmap-reviewers team automatically, a bot arms auto-merge, and one approval from a team member plus a green build merges it. Ask for review on the Lean Zulip topic 'Getting started: roadmaps'."
   source: "CONTRIBUTING.md 'Opening a pull request', 'The review workflow: labels'; .github/CODEOWNERS; .github/workflows/auto-merge.yml"
-lean: {src_dirs: [TauCetiRoadmap], sorry_allowed: true, forbid_set_option: null, authors_header: null, max_line: null, max_proof_lines: null, source: "Suggested.lean files carry honest sorry (README.md 'Prototyping')"}
+lean: {src_dirs: [TauCetiRoadmap], sorry_allowed: true, broad_import_ok: true, forbid_set_option: null, authors_header: null, max_line: null, max_proof_lines: null, source: "Suggested.lean files carry honest sorry (README.md 'Prototyping')"}
 scope:
-  allowed_paths: ["TauCetiRoadmap/<RoadmapName>/"]
+  allowed_paths: ["^TauCetiRoadmap/[^/]+/"]  # regex; was a literal placeholder that never matched (2026-11-30)
   max_topics: 1
   topic_depth: 2
+docs: {roadmap_words_ok: true}  # Suggested.lean docstrings legitimately say "roadmap"/"Layer" (2026-11-30)

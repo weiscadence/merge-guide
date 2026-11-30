@@ -69,7 +69,7 @@ def run(ctx):
         # P2/P3 imports (new or touched import lines)
         imps = lean.imports(f.text)
         for i, line in enumerate(f.lines[:80], 1):
-            if re.match(r"^\s*(public\s+)?import\s+Mathlib\s*$", line):
+            if not (ctx.profile.get("lean") or {}).get("broad_import_ok") and re.match(r"^\s*(public\s+)?import\s+Mathlib\s*$", line):
                 out.append(finding(NAME, RUBRIC, f.name, i, "broad `import Mathlib`: import the specific modules", "ask"))
         if ctx.repo_dir or len(ctx.files) > 0:
             closures = {m: import_closure(ctx, m) - {m} for m in imps}

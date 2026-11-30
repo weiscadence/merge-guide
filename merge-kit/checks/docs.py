@@ -45,7 +45,10 @@ def run(ctx):
                 if not any(l in f.added for l in range(start, end + 1)):
                     continue
                 body = m.group(1)
-                for flag, what in ((FLAG_ROADMAP, "roadmap/process commentary"), (FLAG_PROOF, "proof mechanics")):
+                flags = ((FLAG_ROADMAP, "roadmap/process commentary"), (FLAG_PROOF, "proof mechanics"))
+                if (ctx.profile.get("docs") or {}).get("roadmap_words_ok"):  # roadmap repos: docstrings are about the roadmap
+                    flags = flags[1:]
+                for flag, what in flags:
                     mm = flag.search(body)
                     if mm:
                         line = start + body[:mm.start()].count("\n")

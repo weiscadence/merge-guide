@@ -41,7 +41,7 @@ def run(ctx):
                     L(f"theorem `{last}` is UpperCamelCase; Prop-valued declarations are snake_case")
                 elif re.search(r"[a-z][A-Z]", last.split("_")[0]) and "_" in last and False:
                     pass
-                if re.search(r"(^|_)iff($|_)", last) and "↔" not in concl:
+                if re.search(r"(^|_)iff($|_)", last) and "↔" not in concl and "↔" not in d["sig"].split(":=")[0]:  # concl splits at the last `:`, which can sit inside a ∀ binder
                     L(f"`{last}` says `iff` but the statement has no `↔`")
                 if re.search(r"(^|_)eq($|_)", last) and "=" not in concl and "↔" not in concl and "≃" not in concl and concl:
                     L(f"`{last}` says `eq` but the statement has no `=`", "maybe", True)
