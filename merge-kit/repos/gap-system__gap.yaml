@@ -46,3 +46,7 @@ scope:
   allowed_paths: []
   max_topics: 1
   topic_depth: 2
+core_paths:
+  globs: ["src/*", "hpcgap/src/*", "lib/kernel.g*"]
+  note: "the C kernel. A self-declared AI agent's first PR that touches the kernel was refused on trust surface alone, even though it followed a maintainer's old plan in an issue; find a library-only (lib/) route or ask on the issue first"
+  source: "gap#6905 review (changes requested)"

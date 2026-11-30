@@ -51,6 +51,7 @@ class Context:
         self.tree_ref = None      # git ref whose tree is "the repo before this PR"
         self._tree = None
         self.by_name = {f.name: f for f in files}
+        self.opts = {}            # CLI flags the gate checks read (mutation, offline, author, ...)
 
     def tree(self):
         """Paths in the repo at tree_ref (or the working tree), plus the PR's added files."""
@@ -113,6 +114,17 @@ def from_ctx_json(c, profile, pr_body=None, index=None, repo_dir=None, title=Non
     """Build from a rubric-prereview v2 ctx/<pr>.json (validation path)."""
     files = [File(f["name"], f["status"], f.get("patch"), f.get("full") or "") for f in c["files"]]
     return Context(profile.get("repo"), profile, files, pr_body, repo_dir, index, title)
+
+
+TEST_RE = re.compile(r"(^|/)(tests?|testing|tst|spec|__tests__)/|(^|/)test_[^/]*$|_test\.\w+$|\.tst$|Test\.lean$|(^|/)Tests?/")
+
+
+def is_test(name, profile=None):
+    """Test file by path convention, or by the profile's `tests.paths` regex list."""
+    pats = ((profile or {}).get("tests") or {}).get("paths")
+    if pats:
+        return any(re.search(r, name) for r in pats)
+    return bool(TEST_RE.search(name))
 
 
 def finding(check, rubric, file, line, msg, severity="ask", decl=None, heuristic=False, evidence=None):

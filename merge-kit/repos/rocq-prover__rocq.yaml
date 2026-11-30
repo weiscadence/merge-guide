@@ -43,3 +43,7 @@ scope:
   allowed_paths: []
   max_topics: 1
   topic_depth: 2
+core_paths:
+  globs: ["kernel/*", "lib/*", "clib/*", "checker/*", "pretyping/*", "engine/*"]
+  note: "the trusted kernel and the libraries under it"
+  source: "repo layout (kernel/ is the trusted kernel); first-PR surface rule from gap#6905"

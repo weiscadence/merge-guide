@@ -6,7 +6,10 @@ ai_policy:
   source: "gh api contents/CONTRIBUTING.rst -> 404 (2026-11-25); STATE-OF-THE-FIELD.md policy table"
 ci:
   local: ["pip install --upgrade .[ci]", "pytest", "./mpmath/tests/test_version_frozen.sh", "(also run with gmpy2 uninstalled: pip uninstall -y gmpy2 python-gmp; pytest)"]
-  source: ".github/workflows/test.yml lines 28, 64-72"
+  mutation_cmd: "python3 -m pytest -x -q -p no:cacheprovider {tests}"
+  mutation_default_tests: "mpmath/tests"
+  mutation_timeout: 900
+  source: ".github/workflows/test.yml lines 28, 64-72; mutation_cmd: PLAYBOOK step 3 'mutation-check them' (mpmath#1241)"
 pr:
   title_regex: null
   body:
@@ -27,7 +30,11 @@ review:
     root-cause: 1
     tests: 2
     ci: 1
-  source: "FAILURE-MODES.md (review-harvest counts), general classes (mpmath#1244 x2 tests, #1241 CI)"
+  rules: ["after a reviewer has looked, add new commits only: no squash, amend or force-push",
+          "every non-test hunk needs a test that fails without it",
+          "say how each new reference value was computed, with a method independent of the code under test, on the exact test inputs (float -473.1 is not 4731/10)",
+          "check which backend types reach the code: parameters can be int ('Z') and Fraction ('Q'), not only mpf"]
+  source: "FAILURE-MODES.md (review-harvest counts), general classes (mpmath#1244 x2 tests, #1241 CI); rules: mpmath#1241 review"
 max_open_prs:
   value: "no written cap; our default 2"
   source: "none found"
@@ -39,3 +46,15 @@ scope:
   allowed_paths: []
   max_topics: 2
   topic_depth: 2
+tests:
+  paths: ["^mpmath/tests/", "(^|/)test_[^/]*\\.py$", "^doc/"]
+  provenance_digits: 12
+  source: "repo layout (tests under mpmath/tests/); provenance rule: mpmath#1241"
+arbitrary_precision:
+  value: true
+  note: "a machine-float shortcut needs a full-precision fallback; 53 and friends come from sys.float_info"
+  source: "mpmath#1241"
+core_paths:
+  globs: ["mpmath/libmp/*"]
+  note: "libmp is the low-level multiprecision core every function calls"
+  source: "repo layout; first-PR surface rule from gap#6905"

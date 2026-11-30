@@ -40,3 +40,7 @@ scope:
   allowed_paths: []
   max_topics: 1
   topic_depth: 2
+core_paths:
+  globs: ["src/*", "Compiler/*", "base/compiler/*", "base/boot.jl"]
+  note: "the C runtime, codegen and the compiler"
+  source: "repo layout (src/ is the C runtime and codegen); first-PR surface rule from gap#6905"
