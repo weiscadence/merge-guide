@@ -27,9 +27,9 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | 9 | scope (off-target, premature, unrelated hunks) | <!--n:profile.tauceti.scope-->5<!--/n--> | <!--n:obs.t.classes.scope.findings-->12<!--/n--> (<!--n:obs.t.classes.scope.prs-->8<!--/n-->) | match | <!--n:mk.dev.per_rubric.scope.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.scope.strict.n-->1<!--/n--> |
 | 10 | correctness of documented claims | <!--n:profile.tauceti.correctness-->5<!--/n--> | <!--n:obs.t.classes.correctness.findings-->25<!--/n--> (<!--n:obs.t.classes.correctness.prs-->9<!--/n-->) | match | <!--n:mk.dev.per_rubric.correctness.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.correctness.strict.n-->2<!--/n--> |
 | 11 | symptom fix instead of root cause | – | human repos only | match | not covered |
-| 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->6<!--/n--> (<!--n:obs.t.classes.tests.prs-->3<!--/n-->) | partial | not covered |
+| 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->6<!--/n--> (<!--n:obs.t.classes.tests.prs-->3<!--/n-->) | partial | not measured (`necessity`, `provenance` are new) |
 | 13 | CI red when review was requested | – | <!--n:obs.t.classes.ci.findings-->1<!--/n--> (<!--n:obs.t.classes.ci.prs-->1<!--/n-->) | strong | hygiene only (sorry, set_option) |
-| 14 | AI-policy violation | – | <!--n:obs.t.classes.policy.findings-->5<!--/n--> (<!--n:obs.t.classes.policy.prs-->3<!--/n-->) | match (rare, severe) | disclosure regex only |
+| 14 | AI-policy violation | – | <!--n:obs.t.classes.policy.findings-->5<!--/n--> (<!--n:obs.t.classes.policy.prs-->3<!--/n-->) | match (rare, severe) | disclosure regex; `core_surface` (new, not measured) |
 | 15 | fix does not answer the ask (re-raised thread) | <!--n:obs.threads_recurred_loose-->41<!--/n--> re-raised | – | match, larger for us | not covered |
 
 Ranks 1–10 come from the TauCeti rubric data, which is most of our review volume. Ranks 11–15 come
@@ -58,7 +58,7 @@ others cost rounds. [data:numbers.json#obs-6]
 - **Root cause.** The agent sizes visibility to its own proof, not to the library's consumers.
 - **Literature.** No named class; closest is "refactoring" in review themes. [lit:https://arxiv.org/abs/2601.19287]
 - **Pre-PR check.** A helper stated only in library types is public in its natural home; a helper that only serves this proof is private. Add `@[simp]` to `*_apply` / `eval_*` forms.
-- **merge-kit.** `placement` P5 flags private lemmas about library notions (its one dev hit). Missing lemmas are not detected.
+- **merge-kit.** `placement` P5 flags private lemmas about library notions (its one dev hit). `lean_api` (heuristic, new) flags a docstring claim such as "inverse" with no lemma named for it and a new def with no `_apply` lemma, the two API asks on ArkLib#1617. [ours:ArkLib#1617] Other missing lemmas are not detected.
 
 ## 3. Generality
 - **Example.** TauCeti#19680: "drop needless `2 ≤ p` hypothesis and handle p=0,1"; TauCeti#1256: drop `[SigmaFinite ν]` when integrability gives finiteness. TauCeti#45763 shows the counter-case: keep positivity where the formula fails. [ours:TauCeti#19680] [ours:TauCeti#1256] [ours:TauCeti#45763]
@@ -117,17 +117,22 @@ others cost rounds. [data:numbers.json#obs-6]
 
 ## 12. Tests
 - **Example.** "Please move this to test_hexadecimal_fmt()" (mpmath#1244, twice in one pass). tessera#1277: reverting the change did not fail any test. [ours:mpmath#1244] [ours:tessera#1277]
-- **Pre-PR check.** Add assertions to the existing test for that feature; mutation-check (break the fix, a test must fail).
+- **Example.** mpmath#1241: a later review asked for a test that fails without each non-test hunk, and for a note on how each reference value was computed. [ours:mpmath#1241]
+- **Pre-PR check.** Add assertions to the existing test for that feature; mutation-check (break the fix, a test must fail); say how each new expected value was computed.
+- **merge-kit.** `necessity` (opt-in, runs the profile's `ci.mutation_cmd` once per reverted hunk) and `provenance` (long literals in tests without a comment). Neither is measured yet.
 
 ## 13. CI red at review time
 - **Example.** mpmath#1241: the whole review was "CI fails." [ours:mpmath#1241]
 - **Literature.** Failed CI is the largest effect on non-merge (Cliff's δ −0.24) and 17% of rejections. [lit:https://arxiv.org/abs/2601.15195]
-- **Pre-PR check.** Run the profile's `ci.local` commands; merge-kit prints them.
+- **Pre-PR check.** Run the profile's `ci.local` commands; merge-kit prints them. Run them on the commit you push.
+- **merge-kit.** `ci_head` asks unless `merge-kit attest` recorded a green run on HEAD.
 
 ## 14. AI-policy violation
 - **Example.** rust-analyzer#22906: closed; the repo's policy forbids AI-written comments and PR bodies and autonomous agents opening PRs. [ours:rust-analyzer#22906] [lit:https://github.com/rust-lang/rust-analyzer/blob/master/AI_POLICY.md]
 - **Latent risk.** Our cslib and formal-conjectures PRs disclose correctly but have agent-written bodies, which the Mathlib-family rule does not allow. [lit:https://leanprover-community.github.io/contribute/index.html]
-- **Pre-PR check.** Gate 0 in [PLAYBOOK.md](PLAYBOOK.md).
+- **Example.** gap#6905: the first PR of a self-declared AI agent touched the kernel and was refused on that ground, although the repo allows disclosed AI use. [ours:gap#6905]
+- **Pre-PR check.** Gate 0 in [PLAYBOOK.md](PLAYBOOK.md), including item 6 (first PR stays off the core).
+- **merge-kit.** `core_surface` asks when a first contribution touches the profile's `core_paths`.
 
 ## 15. The fix does not answer the ask
 - **Example.** TauCeti#19035 needed many flagged rubric rounds before it closed. [ours:TauCeti#19035]

@@ -11,6 +11,11 @@ own data (two or more PRs); **C** = plausible, one case or untested. Per-repo de
 3. Never let an agent open PRs or issues where autonomous agents are banned (rust-analyzer, LLVM). [lit:https://github.com/rust-lang/rust-analyzer/blob/master/AI_POLICY.md] [lit:https://llvm.org/docs/AIToolPolicy.html] **A**
 4. Do not use AI on issues reserved for learners (good first issue; E-easy + E-has-instructions). [lit:https://github.com/rust-lang/rust-analyzer/blob/master/AI_POLICY.md] **A**
 5. Disclose in the exact form asked (sentence, label `LLM-generated`, trailer). **A**
+6. **First PR in a repo: stay off the core.** A first PR is judged on its trust surface. gap#6905, the first PR of a
+   self-declared AI agent, touched the C kernel along the lines of a plan a maintainer had written in an old issue,
+   and was refused for the kernel change alone. Take a library-only route or another issue; if the fix needs the
+   core, ask on the issue first. merge-kit `core_surface` asks when the diff touches the profile's `core_paths` and
+   the account has no merged PR in the repo. [ours:gap#6905] **C**
 
 ## 1. Pick the task
 - **Issue first.** Take an open issue or roadmap target someone asked for. Unwanted features are a named cause of agent-PR rejection; documentation tasks are accepted at 82.1% vs 66.1% for new features. [lit:https://arxiv.org/abs/2601.15195] [lit:https://arxiv.org/abs/2602.08915] **A**
@@ -29,7 +34,10 @@ own data (two or more PRs); **C** = plausible, one case or untested. Per-repo de
 - **Place it where the topic lives**, in the receiver's namespace. [ours:TauCeti#45354] [ours:TauCeti#19680] **B**
 - **State it at full generality**: delete each hypothesis in turn. [ours:TauCeti#19680] **B**
 - **Visibility**: library-type helpers public in their natural home; proof-only helpers private. [ours:TauCeti#45756] **B**
-- **Tests where the repo keeps them**, then mutation-check them. [ours:mpmath#1244] [ours:tessera#1277] **B**
+- **Tests where the repo keeps them**, then mutation-check them: revert each non-test hunk alone and rerun the tests. If they still pass, the hunk needs a test or must go (`merge-kit check --mutation`). [ours:mpmath#1244] [ours:tessera#1277] [ours:mpmath#1241] **B**
+- **Say where each expected value came from.** Next to new reference values, a comment names a method independent of the code under test, run on the exact test inputs (the float `-473.1` is not `4731/10`). merge-kit `provenance`. [ours:mpmath#1241] **C**
+- **In an arbitrary-precision library, keep a full-precision path.** A machine-float shortcut needs a fallback, a constant such as 53 comes from `sys.float_info`, and inputs can be integers or fractions as well as the library's own floats. merge-kit `machine_const` (heuristic). [ours:mpmath#1241] **C**
+- **When a declaration moves, settle its API** (Lean). Rename it into the target namespace's vocabulary, grep the repo and Mathlib for the name stem and the concept before choosing the name, back every docstring claim ("inverse", "bijection") with a lemma, and give new function-valued defs `_apply` lemmas. merge-kit `lean_api` (heuristic). [ours:ArkLib#1617] **C**
 - **One topic.** Every hunk belongs to the change; no drive-by edits to files under discussion. [ours:cslib#1242] **B**
 - After it works, try the shorter direct form. [ours:clean#515] [ours:cslib#1263] **B**
 
@@ -37,6 +45,7 @@ own data (two or more PRs); **C** = plausible, one case or untested. Per-repo de
 Run the profile's `ci.local` commands until green: failed CI is the strongest predictor of non-merge. [lit:https://arxiv.org/abs/2601.15195] [ours:mpmath#1241] **A**
 Lean repos differ on `sorry`: TauCeti, cslib, clean and physlib fail on it; formal-conjectures and FLT allow it by design. [data:numbers.json#obs-2]
 - **Run the checks on the commit you push**, not one edit earlier. On TauCeti#47588 `lake lint` ran before a last one-line docstring edit and was not repeated; the description had to carry that caveat. [ours:TauCeti#47588] **C**
+- **Record the run.** `merge-kit attest <repo> --cmd "<ci command>"` stores the sha, exit code and log tail; `ci_head` asks when HEAD has no green record. **C**
 - **Before you cite a commit sha in a message, confirm it is on the remote**: `git ls-remote <remote> <branch>` must print that sha. A local sha that was never pushed, or was replaced by a later amend, sends the reader to a dead link. **C** (no PR cited)
 
 ## 5. Pre-review gate
@@ -49,6 +58,11 @@ Lean repos differ on `sorry`: TauCeti, cslib, clean and physlib fail on it; form
    to the PR). It reviews only the PR's current GitHub head, and a default run tries to archive the record to
    the project's data repo and take a review lease: pass `--no-archive`. Whether this cuts first-sweep
    findings is untested. [lit:https://github.com/TauCetiProject/TauCeti/blob/main/README.md] **C**
+
+4. `merge-kit gate <repo> <base>` runs `check` plus the opt-in checks the profile requires (for example `--mutation`)
+   and writes a pass stamp for HEAD only when no `ask` fired. A git pre-push hook and a `gh` wrapper can then refuse a
+   push to a third-party PR branch, or `gh pr create` / `gh pr ready`, without a stamp for that exact commit; see the
+   merge-kit README, "Enforcing the gate". **C**
 
 ## 6. Write the PR body
 - Who writes it: per Gate 0. Where a human must write it, the agent may supply facts (commands run, files touched), not prose.
@@ -72,6 +86,7 @@ After opening, check three things the same day. Each repo page says which apply 
 - **Answer the actual ask**: quote it, fix it, re-read every passing rubric. **B**
 - **Fresh push vs reply.** On TauCeti, editing the description alone does not re-trigger review; reply on the thread. A contest must meet the rubric's own burden of proof. On human repos, a short reply per thread (human-written where required) plus one push. [ours:TauCeti#45797] **B**
 - **What each action re-runs on TauCeti.** A plain push starts a new round: every open rubric thread is rewritten for the new head, and rubrics that had approved are marked stale and re-run before merge. A reply in one rubric's thread reopens that rubric only (written rule; our replies went out next to a push, so our data does not isolate it). A description edit alone re-runs nothing. Labels follow: `awaiting-author` → `awaiting-CI` after the push → `awaiting-review` when the build is green. [lit:https://github.com/TauCetiProject/TauCetiReview/blob/main/REVIEWING.md] [ours:TauCeti#47554] [ours:TauCeti#47588] **A** (rule) / **C** (one PR)
+- **New commits only, once someone has reviewed.** Do not squash, amend or force-push after a reviewer has looked: it hides what changed since their review. merge-kit `rewrite` asks when HEAD does not extend the PR's reviewed head, and the pre-push hook refuses such a force-push. [ours:mpmath#1241] **C**
 - **Say when the fix removed the thing a finding names.** If a finding points at a declaration and the fix deleted it, write in that thread that it is gone and what stands in its place. [ours:TauCeti#47554] **C**
 - A verified technical objection is accepted quickly (rust-analyzer maintainer on `#[salsa::tracked]`). [ours:rust-analyzer#22906] **C**
 

@@ -26,7 +26,7 @@ pytest
 ./mpmath/tests/test_version_frozen.sh
 (also run with gmpy2 uninstalled: pip uninstall -y gmpy2 python-gmp; pytest)
 ```
-Source: .github/workflows/test.yml lines 28, 64-72
+Source: .github/workflows/test.yml lines 28, 64-72; mutation_cmd: PLAYBOOK step 3 'mutation-check them' (mpmath#1241)
 
 ## PR body skeleton
 
@@ -46,7 +46,7 @@ Review style: human maintainer, fast
 | ci | <!--n:profile.mpmath.ci--><!--/n--> |
 | root-cause | <!--n:profile.mpmath.root_cause--><!--/n--> |
 
-Source: FAILURE-MODES.md (review-harvest counts), general classes (mpmath#1244 x2 tests, #1241 CI)
+Source: FAILURE-MODES.md (review-harvest counts), general classes (mpmath#1244 x2 tests, #1241 CI); rules: mpmath#1241 review
 
 ## How a PR gets a reviewer, and what the author must do
 
@@ -59,11 +59,14 @@ Source: FAILURE-MODES.md (review-harvest counts), general classes (mpmath#1244 x
 
 ## Typical rounds
 
-One fast round per PR, all asks in one pass: where the fix belongs (`format_digits()` should return the prefix), and which existing test function each assertion belongs in. On mpmath#1241 the whole review was "CI fails."
+One fast round per PR, all asks in one pass: where the fix belongs (`format_digits()` should return the prefix), and which existing test function each assertion belongs in. On mpmath#1241 the first review was "CI fails." A later review on mpmath#1241 asked for new commits instead of a squash and force-push, a test that fails without each non-test hunk, a note on how each reference value was computed, and a full-precision path instead of machine-float shortcuts.
 
 ## Do / don't
 
 - Do: extend the maintainer's existing mechanism; he often wrote it and names the lines to reuse.
 - Do: put assertions in the existing `test_<format>` function.
 - Do: run `pytest` both with and without gmpy before asking; link every issue the PR also fixes.
+- Do: say in a comment how each reference value was computed, independently of the code under test and on the exact test inputs.
+- Do: check which types reach the code; parameters can be integers and fractions, not only `mpf`.
 - Don't: patch the caller when the callee owns the behaviour.
+- Don't: squash, amend or force-push after a review; add new commits.
