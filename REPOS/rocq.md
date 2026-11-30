@@ -54,7 +54,7 @@ Source: CONTRIBUTING.md 'Merging pull requests'; sampled merged PRs rocq#22926, 
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.rocq_prover_rocq.open-->1<!--/n--> open (<!--n:obs.prs.rocq_prover_rocq.open-->rocq#22942<!--/n-->). rocq#22942 (opened 2026-11-28, one commit, not draft, branch not behind). The CODEOWNERS bot requested two maintainer teams and added `needs: full CI`. GitHub Actions passed; the GitLab pipeline is `neutral` (light CI only). No review, assignee, milestone or `kind:` label yet. We cannot add labels or request full CI.
+<!--n:obs.t.by_repo.rocq_prover_rocq.open-->0<!--/n--> open (<!--n:obs.prs.rocq_prover_rocq.open-->none<!--/n-->). rocq#22942 (opened 2026-11-28, one commit, not draft, branch not behind). The CODEOWNERS bot requested two maintainer teams and added `needs: full CI`. GitHub Actions passed; the GitLab pipeline is `neutral` (light CI only). No review, assignee, milestone or `kind:` label yet. We cannot add labels or request full CI.
 
 ## Typical rounds
 

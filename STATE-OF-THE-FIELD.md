@@ -1,6 +1,6 @@
 # State of the field: how AI contributes to formal mathematics (late 2026)
 
-Data as of <!--asof-->2026-11-29<!--/asof-->. Three evidence layers, weakest claims flagged inline:
+Data as of <!--asof-->2026-11-30<!--/asof-->. Three evidence layers, weakest claims flagged inline:
 
 - **Literature**: large studies of agent PRs on GitHub, nearly all general code, mostly 2025 data.
 - **Field sample**: <!--n:field.n_rows-->1496<!--/n--> PRs by other people in seven repos (TauCeti, mathlib4,
@@ -152,12 +152,12 @@ is a floor; on TauCeti almost every review comment is engine output.
 
 ## 3. Our own PRs, for scale
 
-<!--n:obs.prs_total-->85<!--/n--> PRs: <!--n:obs.prs_landed-->42<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
-<!--n:obs.prs_open-->29<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->75%<!--/n-->
-(95% CI <!--n:obs.merge_rate_lo-->62<!--/n-->–<!--n:obs.merge_rate_hi-->84<!--/n-->%). TauCeti
+<!--n:obs.prs_total-->85<!--/n--> PRs: <!--n:obs.prs_landed-->44<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
+<!--n:obs.prs_open-->27<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->76%<!--/n-->
+(95% CI <!--n:obs.merge_rate_lo-->63<!--/n-->–<!--n:obs.merge_rate_hi-->85<!--/n-->%). TauCeti
 <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->25<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->.
-Of <!--n:obs.comments_total-->387<!--/n--> review comments, <!--n:obs.comments_human-->44<!--/n--> carry no AI marker
-(<!--n:obs.comments_human/obs.comments_total%-->11%<!--/n-->), and none of those are on TauCeti.
+Of <!--n:obs.comments_total-->400<!--/n--> review comments, <!--n:obs.comments_human-->53<!--/n--> carry no AI marker
+(<!--n:obs.comments_human/obs.comments_total%-->13%<!--/n-->), and none of those are on TauCeti.
 Of <!--n:obs.lean_landed-->29<!--/n--> Lean landings, <!--n:obs.verified-->4<!--/n--> had a human sign-off; the rest
 were bot-merged after AI review, which is TauCeti's design. [data:numbers.json#obs-1] [data:numbers.json#obs-2]
 

@@ -76,7 +76,7 @@ Source: ArkLib#1498, #1506, #1507, #1512, #1514, #1524, #1526 timelines; ArkLib#
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.verified_zkevm_arklib.open-->1<!--/n--> open (<!--n:obs.prs.verified_zkevm_arklib.open-->ArkLib#1617<!--/n-->). ArkLib#1617 (2026-11-27) moves the even/odd row helpers to `Fin` and shares them with DG25. Non-draft, branch not behind, every check green (CI, imports, docs, title, PR Summary). No reviewer assigned. A reviewer later left a non-blocking review about API shape: a name that keeps the old area's jargon inside `Fin`, a name stem the repo already uses for something else, Mathlib names for the same concepts, an index type more special than the proof needs, and a docstring saying "inverse" with one direction proved and no `_apply` lemmas.
+<!--n:obs.t.by_repo.verified_zkevm_arklib.open-->0<!--/n--> open (<!--n:obs.prs.verified_zkevm_arklib.open-->none<!--/n-->). ArkLib#1617 (2026-11-27) moves the even/odd row helpers to `Fin` and shares them with DG25. Non-draft, branch not behind, every check green (CI, imports, docs, title, PR Summary). No reviewer assigned. A reviewer later left a non-blocking review about API shape: a name that keeps the old area's jargon inside `Fin`, a name stem the repo already uses for something else, Mathlib names for the same concepts, an index type more special than the proof needs, and a docstring saying "inverse" with one direction proved and no `_apply` lemmas.
 
 ## Typical rounds
 

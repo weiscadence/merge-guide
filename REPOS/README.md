@@ -11,7 +11,7 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [julia](julia.md) | allowed with disclosure | not in snapshot |
 | [TauCeti](TauCeti.md) | yes, by charter | <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->25<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->2<!--/n--> |
 | [TauCetiRoadmap](TauCetiRoadmap.md) | allowed, attribute models | <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.landed-->2<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.closed-->1<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.open-->3<!--/n--> |
-| [ArkLib](ArkLib.md) | allowed with author responsibility | <!--n:obs.t.by_repo.verified_zkevm_arklib.landed-->0<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.closed-->0<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.open-->1<!--/n--> |
+| [ArkLib](ArkLib.md) | allowed with author responsibility | <!--n:obs.t.by_repo.verified_zkevm_arklib.landed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.closed-->0<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.open-->0<!--/n--> |
 | [VCVio](VCVio.md) | not stated | not in snapshot |
 | [clean](clean.md) | not stated | <!--n:obs.t.by_repo.verified_zkevm_clean.landed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_clean.closed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_clean.open-->2<!--/n--> |
 | [pinocchio](pinocchio.md) | not stated | <!--n:obs.t.by_repo.anza_xyz_pinocchio.landed-->0<!--/n--> / <!--n:obs.t.by_repo.anza_xyz_pinocchio.closed-->0<!--/n--> / <!--n:obs.t.by_repo.anza_xyz_pinocchio.open-->1<!--/n--> |
@@ -24,10 +24,10 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [cslib](cslib.md) | NO (follows Mathlib) | <!--n:obs.t.by_repo.leanprover_cslib.landed-->2<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.closed-->1<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.open-->2<!--/n--> |
 | [mpmath](mpmath.md) | not stated; disclosed AI accepted | <!--n:obs.t.by_repo.mpmath_mpmath.landed-->2<!--/n--> / <!--n:obs.t.by_repo.mpmath_mpmath.closed-->0<!--/n--> / <!--n:obs.t.by_repo.mpmath_mpmath.open-->1<!--/n--> |
 | [anchor](anchor.md) | mostly hand-written; no autonomous replies | <!--n:obs.t.by_repo.otter_sec_anchor.landed-->1<!--/n--> / <!--n:obs.t.by_repo.otter_sec_anchor.closed-->0<!--/n--> / <!--n:obs.t.by_repo.otter_sec_anchor.open-->1<!--/n--> |
-| [rocq](rocq.md) | allowed with disclosure | <!--n:obs.t.by_repo.rocq_prover_rocq.landed-->0<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.closed-->0<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.open-->1<!--/n--> |
+| [rocq](rocq.md) | allowed with disclosure | <!--n:obs.t.by_repo.rocq_prover_rocq.landed-->1<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.closed-->0<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.open-->0<!--/n--> |
 | [rust-analyzer](rust-analyzer.md) | NO; no autonomous agents | <!--n:obs.t.by_repo.rust_lang_rust_analyzer.landed-->0<!--/n--> / <!--n:obs.t.by_repo.rust_lang_rust_analyzer.closed-->1<!--/n--> / <!--n:obs.t.by_repo.rust_lang_rust_analyzer.open-->0<!--/n--> |
 | [IEANTN](IEANTN.md) | allowed with disclosure | not in snapshot |
 | [tessera](tessera.md) | not stated | <!--n:obs.t.by_repo.transparency_dev_tessera.landed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.closed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.open-->2<!--/n--> |
 | [librustzcash](librustzcash.md) | allowed; maintainer sign-off on an issue first | not in snapshot |
 
-Counts are from the observatory snapshot of <!--asof-->2026-11-29<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
+Counts are from the observatory snapshot of <!--asof-->2026-11-30<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
