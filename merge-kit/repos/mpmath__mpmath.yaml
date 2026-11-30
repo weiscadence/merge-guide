@@ -9,6 +9,8 @@ ci:
   mutation_cmd: "python3 -m pytest -x -q -p no:cacheprovider {tests}"
   mutation_default_tests: "mpmath/tests"
   mutation_timeout: 900
+  mutation_setup: "test -f mpmath/_version.py || printf '__version__ = \"0+mutation\"\\n' > mpmath/_version.py"
+  mutation_fail_codes: [1]
   source: ".github/workflows/test.yml lines 28, 64-72; mutation_cmd: PLAYBOOK step 3 'mutation-check them' (mpmath#1241)"
 pr:
   title_regex: null

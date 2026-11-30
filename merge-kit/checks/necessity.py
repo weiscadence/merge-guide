@@ -3,9 +3,12 @@
   N1 for each non-test hunk of the diff vs base, revert that hunk alone in a temporary worktree and
      run the profile's `ci.mutation_cmd` (a fast test command; per-hunk `ci.mutation_timeout`
      seconds, default 300; `{tests}` in the command becomes the diff's test files). Tests still green -> ask: the hunk needs a test or must go.
-     A timeout or a failure to revert -> maybe.
+     A timeout, a failure to revert, or an exit code outside `ci.mutation_fail_codes` (for pytest [1];
+     2-5 mean the run broke, not that a test failed) -> maybe. The command first runs on unmodified
+     HEAD (after `ci.mutation_setup`, if any); a failing baseline makes the whole check a `maybe`.
   Runs tests, so it is opt-in: only with `--mutation` (or `gate`, where it is required when the
   profile defines `ci.mutation_cmd`). Otherwise it emits one `skipped` info finding.
+  Every inconclusive result carries `skipped`, so `gate` does not pass on it.
   Hunks are reverted whole; an added non-test file is "reverted" by deleting it.
 """
 import os, re, shutil, subprocess, tempfile
@@ -74,22 +77,45 @@ def run(ctx):
     r = _git(ctx.repo_dir, "worktree", "add", "-q", "--detach", wt, "HEAD")
     if r.returncode != 0:
         return [finding(NAME, RUBRIC, "", 0, "could not create a worktree: " + r.stderr.strip()[:200], "maybe")]
+    setup = ci.get("mutation_setup")
+    fail_codes = ci.get("mutation_fail_codes")
+    failed = (lambda rc: rc in fail_codes) if fail_codes else (lambda rc: rc != 0)
+
+    def reset():
+        _git(wt, "checkout", "-q", "--", "."); _git(wt, "clean", "-qfd")
+        if setup:
+            subprocess.run(["bash", "-c", setup], cwd=wt, capture_output=True, text=True)
+
     try:
+        # baseline: the unmodified HEAD must pass, or no hunk result means anything
+        reset()
+        try:
+            b = subprocess.run(["nice", "-n", "19", "bash", "-c", cmd], cwd=wt, capture_output=True, text=True, timeout=tmo)
+            brc, btail = b.returncode, (b.stdout + b.stderr)[-300:]
+        except subprocess.TimeoutExpired:
+            brc, btail = 124, "timeout"
+        if brc != 0:
+            return [dict(finding(NAME, RUBRIC, "", 0, f"baseline failed: `{cmd}` exits {brc} on unmodified HEAD, so the hunk test is inconclusive",
+                                 "maybe", evidence=[btail.strip().splitlines()[-1] if btail.strip() else ""]), skipped=True)]
         for name, line, patch in tg:
-            _git(wt, "checkout", "-q", "--", "."); _git(wt, "clean", "-qfd")
+            reset()
             if patch is None:
                 os.remove(os.path.join(wt, name))
             else:
                 ap = subprocess.run(["git", "-C", wt, "apply", "-R", "--unidiff-zero", "-"], input=patch, capture_output=True, text=True)
                 if ap.returncode != 0:
-                    out.append(finding(NAME, RUBRIC, name, line, "could not revert this hunk alone: " + ap.stderr.strip()[:160], "maybe"))
+                    out.append(dict(finding(NAME, RUBRIC, name, line, "could not revert this hunk alone: " + ap.stderr.strip()[:160], "maybe"), skipped=True))
                     continue
+            what = "file deleted" if patch is None else "hunk reverted"
             try:
                 t = subprocess.run(["nice", "-n", "19", "bash", "-c", cmd], cwd=wt, capture_output=True, text=True, timeout=tmo)
             except subprocess.TimeoutExpired:
-                out.append(finding(NAME, RUBRIC, name, line, f"tests timed out ({tmo}s) with this hunk reverted", "maybe"))
+                out.append(dict(finding(NAME, RUBRIC, name, line, f"tests timed out ({tmo}s) with this hunk reverted", "maybe"), skipped=True))
                 continue
-            what = "file deleted" if patch is None else "hunk reverted"
+            if t.returncode != 0 and not failed(t.returncode):
+                out.append(dict(finding(NAME, RUBRIC, name, line, f"inconclusive: `{cmd}` exited {t.returncode} with this {what} "
+                                        f"(not a test failure code {fail_codes})", "maybe"), skipped=True))
+                continue
             if t.returncode == 0:
                 out.append(finding(NAME, RUBRIC, name, line, f"tests still pass with this {what}: add a test that needs it, or drop it", "ask",
                                    evidence=[f"`{cmd}` exit 0"]))
@@ -124,6 +150,12 @@ def selftest():
         assert len(asks) == 1 and asks[0]["line"] == 6, fs   # g's hunk is not needed by any test
         assert len(need) == 1 and need[0]["line"] == 2, fs   # f's hunk is
         assert run(Context("t/t", {}, [])) == []             # no mutation_cmd: nothing
+        ctx.profile = {"ci": {"mutation_cmd": "python3 tests/test_lib.py"}}   # import fails: baseline broken
+        fs = run(ctx)
+        assert len(fs) == 1 and fs[0].get("skipped") and "baseline" in fs[0]["msg"], fs
+        ctx.profile = {"ci": {"mutation_cmd": "PYTHONPATH=. python3 tests/test_lib.py || exit 4", "mutation_fail_codes": [1]}}
+        fs = run(ctx)
+        assert [(x["line"], bool(x.get("skipped"))) for x in fs] == [(2, True), (6, False)], fs   # exit 4 is not a test failure
     finally:
         shutil.rmtree(d, ignore_errors=True)
     return "ok"
