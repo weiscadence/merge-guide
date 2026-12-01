@@ -111,3 +111,10 @@ After opening, check three things the same day. Each repo page says which apply 
 | Batch every fix into one push | recurrence data above; each push restarts a sweep | B |
 | merge-kit + free LLM pass | measured recall on dev only, small n | B/C |
 | Local tauceti-review dry run | mechanism certain, effect never measured | C |
+
+## 11. Added 2026-12-01 (local draft, not pushed)
+- **Fix the invariant, not the special case.** cedar#2736: "starting at the policyset size doesn't really guarantee anything in general". Same shape as mpmath#1244 and rust-analyzer#22906. [ours:cedar#2736] **C**
+- **"Lint clean" has to be literally true.** diofant#1495: master's pylint was red, so the claim was challenged. Write "no new warnings versus master". [ours:diofant#1495] **C**
+- **Tests must survive a missing optional dependency and must break when the fix is reverted, on every backend.** [ours:diofant#1495] [ours:tessera#1277] **C**
+- **Reread the PR body against the final head.** Maintainers edit stale bodies themselves (ArkLib#1617) or flag them (TauCetiRoadmap#2112, #3248). [ours:ArkLib#1617] **C**
+- **Roadmap PRs (TauCetiRoadmap):** `Suggested.lean` is gated, `metadata.toml` is required, statements need their hypotheses, and notation must bind. [ours:TauCetiRoadmap#117] [ours:TauCetiRoadmap#3248] **C**
