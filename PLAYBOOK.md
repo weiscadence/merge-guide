@@ -112,7 +112,7 @@ After opening, check three things the same day. Each repo page says which apply 
 | merge-kit + free LLM pass | measured recall on dev only, small n | B/C |
 | Local tauceti-review dry run | mechanism certain, effect never measured | C |
 
-## 11. Added 2026-12-01 (local draft, not pushed)
+## 11. Added 2026-12-01
 - **Fix the invariant, not the special case.** cedar#2736: "starting at the policyset size doesn't really guarantee anything in general". Same shape as mpmath#1244 and rust-analyzer#22906. [ours:cedar#2736] **C**
 - **"Lint clean" has to be literally true.** diofant#1495: master's pylint was red, so the claim was challenged. Write "no new warnings versus master". [ours:diofant#1495] **C**
 - **Tests must survive a missing optional dependency and must break when the fix is reverted, on every backend.** [ours:diofant#1495] [ours:tessera#1277] **C**
