@@ -9,7 +9,7 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [SparsePostQuantumRatchet-verify](SparsePostQuantumRatchet-verify.md) | proofs yes, specs no | <!--n:obs.t.by_repo.beneficial_ai_foundation_sparsepostquantumratchet_verify.landed-->0<!--/n--> / <!--n:obs.t.by_repo.beneficial_ai_foundation_sparsepostquantumratchet_verify.closed-->0<!--/n--> / <!--n:obs.t.by_repo.beneficial_ai_foundation_sparsepostquantumratchet_verify.open-->2<!--/n--> |
 | [FLT](FLT.md) | not stated | <!--n:obs.t.by_repo.imperialcollegelondon_flt.landed-->0<!--/n--> / <!--n:obs.t.by_repo.imperialcollegelondon_flt.closed-->0<!--/n--> / <!--n:obs.t.by_repo.imperialcollegelondon_flt.open-->1<!--/n--> |
 | [julia](julia.md) | allowed with disclosure | not in snapshot |
-| [TauCeti](TauCeti.md) | yes, by charter | <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->25<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->2<!--/n--> |
+| [TauCeti](TauCeti.md) | yes, by charter | <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->26<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->1<!--/n--> |
 | [TauCetiRoadmap](TauCetiRoadmap.md) | allowed, attribute models | <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.landed-->2<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.closed-->1<!--/n--> / <!--n:obs.t.by_repo.taucetiproject_taucetiroadmap.open-->3<!--/n--> |
 | [ArkLib](ArkLib.md) | allowed with author responsibility | <!--n:obs.t.by_repo.verified_zkevm_arklib.landed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.closed-->0<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_arklib.open-->0<!--/n--> |
 | [VCVio](VCVio.md) | not stated | not in snapshot |
@@ -30,4 +30,4 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [tessera](tessera.md) | not stated | <!--n:obs.t.by_repo.transparency_dev_tessera.landed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.closed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.open-->2<!--/n--> |
 | [librustzcash](librustzcash.md) | allowed; maintainer sign-off on an issue first | not in snapshot |
 
-Counts are from the observatory snapshot of <!--asof-->2026-11-30<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
+Counts are from the observatory snapshot of <!--asof-->2026-12-01<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).

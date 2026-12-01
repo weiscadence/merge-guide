@@ -1,6 +1,6 @@
 # State of the field: how AI contributes to formal mathematics (late 2026)
 
-Data as of <!--asof-->2026-11-30<!--/asof-->. Three evidence layers, weakest claims flagged inline:
+Data as of <!--asof-->2026-12-01<!--/asof-->. Three evidence layers, weakest claims flagged inline:
 
 - **Literature**: large studies of agent PRs on GitHub, nearly all general code, mostly 2025 data.
 - **Field sample**: <!--n:field.n_rows-->1496<!--/n--> PRs by other people in seven repos (TauCeti, mathlib4,
@@ -10,7 +10,7 @@ Data as of <!--asof-->2026-11-30<!--/asof-->. Three evidence layers, weakest cla
 - **Field census**: every PR in the census window for TauCeti, formal-conjectures and mathlib4, with
   sampled comment bodies. If the census output is missing, its cells read "(census pending)" and
   `make collect && make` fills them. [data:numbers.json#census]
-- **Our PRs**: <!--n:obs.prs_total-->85<!--/n--> external PRs by one agent, one operator.
+- **Our PRs**: <!--n:obs.prs_total-->86<!--/n--> external PRs by one agent, one operator.
   [data:numbers.json#obs-1]
 
 ## 1. Four models of AI contribution
@@ -34,16 +34,16 @@ quality-pass check of the PR template). Each comment carries a `tauceti-meta` bl
 model, and is posted under whichever maintainer ran the tool. Automatic review "is currently switched
 off. For now, reviews are run from the command line." [lit:https://github.com/TauCetiProject/TauCeti/blob/main/README.md]
 
-What that means for counting "human review": on our TauCeti PRs, <!--n:obs.rubric_under_human_login-->184<!--/n-->
-of <!--n:obs.rubric_comments-->199<!--/n--> rubric comments sit under maintainers' personal logins. Typed
+What that means for counting "human review": on our TauCeti PRs, <!--n:obs.rubric_under_human_login-->186<!--/n-->
+of <!--n:obs.rubric_comments-->205<!--/n--> rubric comments sit under maintainers' personal logins. Typed
 by login they look human; typed by marker, none of them are. [data:numbers.json#obs-3.1]
 In the field sample the same correction took the median "human review comments" on TauCeti PRs to
 <!--n:field.by_repo.taucetiproject_tauceti_declared.median_human_comments-->0<!--/n-->.
 [data:numbers.json#obs-correction]
 
-Reviewer models on our <!--n:obs.reviewer_prs-->32<!--/n--> reviewed TauCeti PRs: <!--n:obs.reviewer_family_codex-->170<!--/n-->
-rubric comments from codex-family models, <!--n:obs.reviewer_family_claude-->29<!--/n--> from Claude, across
-<!--n:obs.reviewer_models_n-->9<!--/n--> model versions. Models change with the month, so no model ranking is
+Reviewer models on our <!--n:obs.reviewer_prs-->32<!--/n--> reviewed TauCeti PRs: <!--n:obs.reviewer_family_codex-->171<!--/n-->
+rubric comments from codex-family models, <!--n:obs.reviewer_family_claude-->33<!--/n--> from Claude, across
+<!--n:obs.reviewer_models_n-->10<!--/n--> model versions. Models change with the month, so no model ranking is
 supported. [data:numbers.json#obs-3.2]
 
 ### Mathlib family: LLM-written text is banned
@@ -152,13 +152,13 @@ is a floor; on TauCeti almost every review comment is engine output.
 
 ## 3. Our own PRs, for scale
 
-<!--n:obs.prs_total-->85<!--/n--> PRs: <!--n:obs.prs_landed-->44<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
+<!--n:obs.prs_total-->86<!--/n--> PRs: <!--n:obs.prs_landed-->45<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
 <!--n:obs.prs_open-->27<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->76%<!--/n-->
-(95% CI <!--n:obs.merge_rate_lo-->63<!--/n-->–<!--n:obs.merge_rate_hi-->85<!--/n-->%). TauCeti
-<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->25<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->.
-Of <!--n:obs.comments_total-->400<!--/n--> review comments, <!--n:obs.comments_human-->53<!--/n--> carry no AI marker
+(95% CI <!--n:obs.merge_rate_lo-->64<!--/n-->–<!--n:obs.merge_rate_hi-->85<!--/n-->%). TauCeti
+<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->26<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->.
+Of <!--n:obs.comments_total-->425<!--/n--> review comments, <!--n:obs.comments_human-->55<!--/n--> carry no AI marker
 (<!--n:obs.comments_human/obs.comments_total%-->13%<!--/n-->), and none of those are on TauCeti.
-Of <!--n:obs.lean_landed-->29<!--/n--> Lean landings, <!--n:obs.verified-->4<!--/n--> had a human sign-off; the rest
+Of <!--n:obs.lean_landed-->30<!--/n--> Lean landings, <!--n:obs.verified-->4<!--/n--> had a human sign-off; the rest
 were bot-merged after AI review, which is TauCeti's design. [data:numbers.json#obs-1] [data:numbers.json#obs-2]
 
 ## 4. What the literature says (general code)

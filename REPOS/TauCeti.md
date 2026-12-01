@@ -93,11 +93,11 @@ Optional: the author may comment `self-tested` to declare local verification; th
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->25<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->2<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
+<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->26<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->1<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
 
 ## Typical rounds
 
-Rubric rounds per reviewed PR: median <!--n:obs.rubric_rounds_median-->1<!--/n-->, max <!--n:obs.rubric_rounds_max-->3<!--/n--> recorded rounds; but a single PR can draw seven rubric classes at once (TauCeti#45333), and TauCeti#19035 went through many flagged rounds before closing. Every push restarts the sweep.
+Rubric rounds per reviewed PR: median <!--n:obs.rubric_rounds_median-->1<!--/n-->, max <!--n:obs.rubric_rounds_max-->5<!--/n--> recorded rounds; but a single PR can draw seven rubric classes at once (TauCeti#45333), and TauCeti#19035 went through many flagged rounds before closing. Every push restarts the sweep.
 
 ## Do / don't
 
