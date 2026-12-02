@@ -1,10 +1,10 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-01<!--/asof-->. Two counts per mode:
+Data as of <!--asof-->2026-12-02<!--/asof-->. Two counts per mode:
 - **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->32<!--/n--> rubric-reviewed
   TauCeti PRs (<!--n:obs.threads_total-->153<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
-- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->60<!--/n-->
-  reviewed PRs (<!--n:obs.findings_asks-->244<!--/n--> asks; classifier agrees with a hand label on
+- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->61<!--/n-->
+  reviewed PRs (<!--n:obs.findings_asks-->248<!--/n--> asks; classifier agrees with a hand label on
   <!--n:obs.gold_agree-->29<!--/n--> of <!--n:obs.gold_n-->40<!--/n--> gold findings, CI <!--n:obs.gold_lo-->57<!--/n-->–<!--n:obs.gold_hi-->84<!--/n-->%).
 
 merge-kit recall is the **dev split**, strict (same declaration and same kind of fix), from
