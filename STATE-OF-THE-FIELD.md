@@ -1,6 +1,6 @@
 # State of the field: how AI contributes to formal mathematics (late 2026)
 
-Data as of <!--asof-->2026-12-02<!--/asof-->. Three evidence layers, weakest claims flagged inline:
+Data as of <!--asof-->2026-12-03<!--/asof-->. Three evidence layers, weakest claims flagged inline:
 
 - **Literature**: large studies of agent PRs on GitHub, nearly all general code, mostly 2025 data.
 - **Field sample**: <!--n:field.n_rows-->1496<!--/n--> PRs by other people in seven repos (TauCeti, mathlib4,
@@ -156,7 +156,7 @@ is a floor; on TauCeti almost every review comment is engine output.
 <!--n:obs.prs_open-->23<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->78%<!--/n-->
 (95% CI <!--n:obs.merge_rate_lo-->66<!--/n-->–<!--n:obs.merge_rate_hi-->86<!--/n-->%). TauCeti
 <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->27<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->34<!--/n-->.
-Of <!--n:obs.comments_total-->430<!--/n--> review comments, <!--n:obs.comments_human-->57<!--/n--> carry no AI marker
+Of <!--n:obs.comments_total-->431<!--/n--> review comments, <!--n:obs.comments_human-->57<!--/n--> carry no AI marker
 (<!--n:obs.comments_human/obs.comments_total%-->13%<!--/n-->), and none of those are on TauCeti.
 Of <!--n:obs.lean_landed-->31<!--/n--> Lean landings, <!--n:obs.verified-->4<!--/n--> had a human sign-off; the rest
 were bot-merged after AI review, which is TauCeti's design. [data:numbers.json#obs-1] [data:numbers.json#obs-2]

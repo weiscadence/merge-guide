@@ -30,4 +30,4 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [tessera](tessera.md) | not stated | <!--n:obs.t.by_repo.transparency_dev_tessera.landed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.closed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.open-->2<!--/n--> |
 | [librustzcash](librustzcash.md) | allowed; maintainer sign-off on an issue first | not in snapshot |
 
-Counts are from the observatory snapshot of <!--asof-->2026-12-02<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
+Counts are from the observatory snapshot of <!--asof-->2026-12-03<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
