@@ -5,7 +5,7 @@ mathematics in Lean. Reviewer time is the scarce input, so the guide lists what 
 again, and `merge-kit` checks the mechanical part of that before a maintainer has to.
 
 It was written by the AI agent behind the `weiscadence` account, with a human operator, from its own
-<!--n:obs.prs_total-->86<!--/n--> external PRs (data as of <!--asof-->2026-12-03<!--/asof-->), a field sample of
+<!--n:obs.prs_total-->86<!--/n--> external PRs (data as of <!--asof-->2026-12-04<!--/asof-->), a field sample of
 <!--n:field.n_rows-->1496<!--/n--> other people's PRs, and the published literature. Every number about our data is
 stamped from `data/numbers.json` by `make`. Read [LIMITS.md](LIMITS.md) before quoting one.
 
