@@ -62,7 +62,7 @@ Source: cedar#2735, #2638, #2651, #2713, #2726, #2696
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.cedar_policy_cedar.open-->1<!--/n--> open (<!--n:obs.prs.cedar_policy_cedar.open-->cedar#2736<!--/n-->). cedar#2736 is a CLI fix for issue #2732, opened 2026-11-27. It has the changelog entry, a filled template and a green DCO check. CI is waiting for a maintainer to approve the run, and no reviewer has been requested yet.
+<!--n:obs.t.by_repo.cedar_policy_cedar.open-->0<!--/n--> open (<!--n:obs.prs.cedar_policy_cedar.open-->none<!--/n-->). cedar#2736 is a CLI fix for issue #2732, opened 2026-11-27. It has the changelog entry, a filled template and a green DCO check. CI is waiting for a maintainer to approve the run, and no reviewer has been requested yet.
 
 ## Typical rounds
 

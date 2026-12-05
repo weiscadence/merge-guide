@@ -15,7 +15,7 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [VCVio](VCVio.md) | not stated | not in snapshot |
 | [clean](clean.md) | not stated | <!--n:obs.t.by_repo.verified_zkevm_clean.landed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_clean.closed-->1<!--/n--> / <!--n:obs.t.by_repo.verified_zkevm_clean.open-->2<!--/n--> |
 | [pinocchio](pinocchio.md) | not stated | <!--n:obs.t.by_repo.anza_xyz_pinocchio.landed-->0<!--/n--> / <!--n:obs.t.by_repo.anza_xyz_pinocchio.closed-->0<!--/n--> / <!--n:obs.t.by_repo.anza_xyz_pinocchio.open-->1<!--/n--> |
-| [cedar](cedar.md) | not stated | <!--n:obs.t.by_repo.cedar_policy_cedar.landed-->0<!--/n--> / <!--n:obs.t.by_repo.cedar_policy_cedar.closed-->0<!--/n--> / <!--n:obs.t.by_repo.cedar_policy_cedar.open-->1<!--/n--> |
+| [cedar](cedar.md) | not stated | <!--n:obs.t.by_repo.cedar_policy_cedar.landed-->1<!--/n--> / <!--n:obs.t.by_repo.cedar_policy_cedar.closed-->0<!--/n--> / <!--n:obs.t.by_repo.cedar_policy_cedar.open-->0<!--/n--> |
 | [gap](gap.md) | allowed with disclosure | <!--n:obs.t.by_repo.gap_system_gap.landed-->0<!--/n--> / <!--n:obs.t.by_repo.gap_system_gap.closed-->0<!--/n--> / <!--n:obs.t.by_repo.gap_system_gap.open-->1<!--/n--> |
 | [formal-conjectures](formal-conjectures.md) | NO (follows Mathlib) | <!--n:obs.t.by_repo.google_deepmind_formal_conjectures.landed-->0<!--/n--> / <!--n:obs.t.by_repo.google_deepmind_formal_conjectures.closed-->0<!--/n--> / <!--n:obs.t.by_repo.google_deepmind_formal_conjectures.open-->2<!--/n--> |
 | [mathlib4](mathlib4.md) | NO (human words only) | not in snapshot |
@@ -30,4 +30,4 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [tessera](tessera.md) | not stated | <!--n:obs.t.by_repo.transparency_dev_tessera.landed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.closed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.open-->2<!--/n--> |
 | [librustzcash](librustzcash.md) | allowed; maintainer sign-off on an issue first | not in snapshot |
 
-Counts are from the observatory snapshot of <!--asof-->2026-12-04<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
+Counts are from the observatory snapshot of <!--asof-->2026-12-05<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
