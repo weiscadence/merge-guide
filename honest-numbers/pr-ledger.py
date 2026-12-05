@@ -51,6 +51,13 @@ for a in AUTHORS:
             p["landed"], p["via"], p["merger"] = False, None, None
         p["bucket"] = ("landed" if p["landed"] else "open" if p["state"] == "open" else "closed_unmerged")
         p["by_bot"] = bool(p["merger"] and p["merger"].endswith("[bot]"))
+        # A merge bot executing a human's approval (e.g. rocq: maintainer approves, then "@coqbot merge now")
+        # is a human merge. Tau Ceti is left alone: its bots merge on the proof checking, not on a person.
+        if p["by_bot"] and not p["own"] and not p["repo"].startswith("TauCetiProject/"):
+            ok = [r["user"]["login"] for r in gh(f"repos/{p['repo']}/pulls/{p['num']}/reviews", "--paginate")
+                  if r["state"] == "APPROVED" and r.get("user") and not r["user"]["login"].endswith("[bot]")
+                  and r["user"]["login"].lower() not in OWN]
+            if ok: p["bot_merger"], p["merger"], p["by_bot"] = p["merger"], ok[-1], False
         prs.append(p)
 
 ext = [p for p in prs if not p["own"]]
