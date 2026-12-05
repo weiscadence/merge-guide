@@ -33,6 +33,18 @@ def links(key):
     if key not in ev: raise KeyError(key)
     return ", ".join(f"[{prs[u]['repo'].split('/')[1]}#{prs[u]['num']}]({u})" for u in ev[key])
 
+def repos(spec):
+    # <!--repos:human|-owner/repo-->: one bullet per repo with a counts key "human@owner/repo", most merges first
+    pre, *skip = spec.split("|"); skip = {x[1:] for x in skip if x.startswith("-")}
+    rows = sorted(((k.split("@", 1)[1], v) for k, v in counts.items()
+                   if k.startswith(pre + "@") and k.split("@", 1)[1] not in skip), key=lambda r: (-r[1], r[0].lower()))
+    out = []
+    for repo, v in rows:
+        urls = ev[f"{pre}@{repo}"]
+        link = urls[0] if v == 1 else f"https://github.com/{repo}/pulls?q=is%3Apr+is%3Aclosed+author%3Aweiscadence"
+        out.append(f"- [{repo.split('/')[1]}]({link}) ({repo.split('/')[0]}): {v}")
+    return "\n" + "\n".join(out) + "\n"
+
 src = open(doc).read(); changes = []; bad = []
 def rep(kind, fn):
     def r(m):
@@ -43,6 +55,7 @@ def rep(kind, fn):
     return r
 out = re.sub(r"<!--n:(.+?)-->(.*?)<!--/n-->", rep("n", value), src)
 out = re.sub(r"<!--list:(.+?)-->(.*?)<!--/list-->", rep("list", links), out, flags=re.S)
+out = re.sub(r"<!--repos:(.+?)-->(.*?)<!--/repos-->", rep("repos", repos), out, flags=re.S)
 out = re.sub(r"<!--asof()-->(.*?)<!--/asof-->", rep("asof", lambda _: led["generated"][:10]), out)
 for c in changes: print("  CHANGE", c)
 for b in bad: print("  UNKNOWN", b)

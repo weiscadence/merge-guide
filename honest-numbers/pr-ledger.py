@@ -78,6 +78,8 @@ C = {
 for p in ext:  # per-repo human merges, keyed human@owner/repo
     if p["landed"] and p["merger"] and not p["by_bot"]:
         C.setdefault(f"human@{p['repo']}", []).append(p)
+    elif p["landed"] and p["by_bot"] and not p["repo"].startswith("TauCetiProject/"):
+        C.setdefault(f"bot@{p['repo']}", []).append(p)  # notable outside merges done by a repo's merge bot
 # invariants: buckets partition the total; human+bot = landed; inside+outside = total
 L = lambda k: len(C[k])
 checks = {
