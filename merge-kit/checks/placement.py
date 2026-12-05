@@ -37,7 +37,14 @@ def import_closure(ctx, mod, depth=4, seen=None):
     seen.add(mod)
     txt = ctx.read_repo_file(mod_to_path(mod))
     if txt:
-        for m in lean.imports(txt):
+        # Lean module system: in a `module` file a plain `import` is private and is NOT
+        # visible to importers; only `public import` re-exports (Jacobi #54092 false ask).
+        if re.search(r"^module\s*$", txt, re.M):
+            mods = [m.group(1) for line in txt.splitlines()
+                    if (m := re.match(r"^\s*public\s+(?:meta\s+)?import\s+([\w.']+)", line))]
+        else:
+            mods = lean.imports(txt)
+        for m in mods:
             import_closure(ctx, m, depth - 1, seen)
     return seen
 
@@ -64,8 +71,8 @@ def run(ctx):
                                    "ask", evidence=sibs))
             if flat:
                 out.append(finding(NAME, RUBRIC, f.name, 1,
-                                   f"new file under `{d}/` while flat prefix-sharing sibling(s) {', '.join(flat[:3])} remain: move them into `{d}/`",
-                                   "ask", evidence=flat))
+                                   f"new file under `{d}/` while flat prefix-sharing sibling(s) {', '.join(flat[:3])} remain: move them into `{d}/` (check the sibling is the same topic, not just a shared name prefix)",
+                                   "ask" if all(os.path.basename(p)[:-5] == pname for p in flat) else "maybe", evidence=flat, heuristic=True))
         # P2/P3 imports (new or touched import lines)
         imps = lean.imports(f.text)
         for i, line in enumerate(f.lines[:80], 1):
@@ -73,8 +80,13 @@ def run(ctx):
                 out.append(finding(NAME, RUBRIC, f.name, i, "broad `import Mathlib`: import the specific modules", "ask"))
         if ctx.repo_dir or len(ctx.files) > 0:
             closures = {m: import_closure(ctx, m) - {m} for m in imps}
+            pub = {m.group(1) for l in f.lines if (m := re.match(r"^\s*public\s+(?:meta\s+)?import\s+([\w.']+)", l))}
             for a in imps:
                 via = [b for b in imps if b != a and a in closures.get(b, ())]
+                # a `public import A` re-exports A downstream; a private `import B` covering A
+                # does not, so only a public B can make a public A redundant.
+                if a in pub:
+                    via = [b for b in via if b in pub]
                 if via:
                     line = next((i for i, l in enumerate(f.lines, 1) if re.search(r"import\s+" + re.escape(a) + r"\s*$", l)), 1)
                     if line in f.added or f.status == "added":
