@@ -47,18 +47,18 @@ placement:
 review:
   style: "AI rubric bot (TauCetiReview), one thread per rubric; humans write the rubric, not the reviews"
   rubric_files: [_common.md, reuse.md, api-design.md, generality.md, documentation.md, naming.md, placement.md, proof-quality.md, attribution.md, scope.md, correctness.md]
-  recurring:   # distinct PR x rubric threads over 32 TauCeti PRs with rubric activity (153 threads)
-    reuse: 23
-    generality: 22
-    api-design: 21
-    documentation: 20
-    naming: 16
-    placement: 16
-    proof-quality: 13
-    attribution: 7
+  recurring:   # distinct PR x rubric threads over 36 TauCeti PRs with rubric activity (177 threads)
+    reuse: 26
+    api-design: 24
+    generality: 24
+    documentation: 21
+    naming: 19
+    placement: 19
+    proof-quality: 16
+    attribution: 9
+    quality-pass: 9
     scope: 5
     correctness: 5
-    quality-pass: 5
   blocking: "⛔ on reuse (#8486, #8953, #8954 x2), scope (#5762), correctness (#1850); 4 of those 5 PRs closed unmerged"
   source: "FAILURE-MODES.md (review-harvest counts), TauCeti classes (recounted from the review harvest on every data refresh)"
 max_open_prs:
