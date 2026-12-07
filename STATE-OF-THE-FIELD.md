@@ -152,13 +152,13 @@ is a floor; on TauCeti almost every review comment is engine output.
 
 ## 3. Our own PRs, for scale
 
-<!--n:obs.prs_total-->93<!--/n--> PRs: <!--n:obs.prs_landed-->54<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
-<!--n:obs.prs_open-->25<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->79%<!--/n-->
-(95% CI <!--n:obs.merge_rate_lo-->68<!--/n-->–<!--n:obs.merge_rate_hi-->87<!--/n-->%). TauCeti
-<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->30<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->39<!--/n-->.
-Of <!--n:obs.comments_total-->484<!--/n--> review comments, <!--n:obs.comments_human-->61<!--/n--> carry no AI marker
+<!--n:obs.prs_total-->93<!--/n--> PRs: <!--n:obs.prs_landed-->56<!--/n--> landed, <!--n:obs.prs_closed-->14<!--/n--> closed,
+<!--n:obs.prs_open-->23<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->80%<!--/n-->
+(95% CI <!--n:obs.merge_rate_lo-->69<!--/n-->–<!--n:obs.merge_rate_hi-->88<!--/n-->%). TauCeti
+<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->31<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->39<!--/n-->.
+Of <!--n:obs.comments_total-->486<!--/n--> review comments, <!--n:obs.comments_human-->63<!--/n--> carry no AI marker
 (<!--n:obs.comments_human/obs.comments_total%-->13%<!--/n-->), and none of those are on TauCeti.
-Of <!--n:obs.lean_landed-->35<!--/n--> Lean landings, <!--n:obs.verified-->5<!--/n--> had a human sign-off; the rest
+Of <!--n:obs.lean_landed-->36<!--/n--> Lean landings, <!--n:obs.verified-->5<!--/n--> had a human sign-off; the rest
 were bot-merged after AI review, which is TauCeti's design. [data:numbers.json#obs-1] [data:numbers.json#obs-2]
 
 ## 4. What the literature says (general code)
