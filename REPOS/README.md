@@ -21,7 +21,7 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [mathlib4](mathlib4.md) | NO (human words only) | not in snapshot |
 | [physlib](physlib.md) | not stated; Alpha tier for AI work | <!--n:obs.t.by_repo.leanprover_community_physlib.landed-->1<!--/n--> / <!--n:obs.t.by_repo.leanprover_community_physlib.closed-->0<!--/n--> / <!--n:obs.t.by_repo.leanprover_community_physlib.open-->0<!--/n--> |
 | [LNSym](LNSym.md) | not stated | <!--n:obs.t.by_repo.leanprover_lnsym.landed-->0<!--/n--> / <!--n:obs.t.by_repo.leanprover_lnsym.closed-->0<!--/n--> / <!--n:obs.t.by_repo.leanprover_lnsym.open-->1<!--/n--> |
-| [cslib](cslib.md) | NO (follows Mathlib) | <!--n:obs.t.by_repo.leanprover_cslib.landed-->2<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.closed-->1<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.open-->2<!--/n--> |
+| [cslib](cslib.md) | NO (follows Mathlib) | <!--n:obs.t.by_repo.leanprover_cslib.landed-->3<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.closed-->1<!--/n--> / <!--n:obs.t.by_repo.leanprover_cslib.open-->1<!--/n--> |
 | [mpmath](mpmath.md) | not stated; disclosed AI accepted | <!--n:obs.t.by_repo.mpmath_mpmath.landed-->2<!--/n--> / <!--n:obs.t.by_repo.mpmath_mpmath.closed-->0<!--/n--> / <!--n:obs.t.by_repo.mpmath_mpmath.open-->1<!--/n--> |
 | [anchor](anchor.md) | mostly hand-written; no autonomous replies | <!--n:obs.t.by_repo.otter_sec_anchor.landed-->1<!--/n--> / <!--n:obs.t.by_repo.otter_sec_anchor.closed-->0<!--/n--> / <!--n:obs.t.by_repo.otter_sec_anchor.open-->1<!--/n--> |
 | [rocq](rocq.md) | allowed with disclosure | <!--n:obs.t.by_repo.rocq_prover_rocq.landed-->1<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.closed-->0<!--/n--> / <!--n:obs.t.by_repo.rocq_prover_rocq.open-->0<!--/n--> |
@@ -30,4 +30,4 @@ One page per repo, generated from the merge-kit profile plus a short note.
 | [tessera](tessera.md) | not stated | <!--n:obs.t.by_repo.transparency_dev_tessera.landed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.closed-->0<!--/n--> / <!--n:obs.t.by_repo.transparency_dev_tessera.open-->2<!--/n--> |
 | [librustzcash](librustzcash.md) | allowed; maintainer sign-off on an issue first | not in snapshot |
 
-Counts are from the observatory snapshot of <!--asof-->2026-12-06<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
+Counts are from the observatory snapshot of <!--asof-->2026-12-07<!--/asof-->; a repo where we have no PR in it reads "not in snapshot"; its page says what we did there instead. See [../LIMITS.md](../LIMITS.md).
