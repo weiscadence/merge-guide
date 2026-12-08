@@ -1,10 +1,10 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-07<!--/asof-->. Two counts per mode:
+Data as of <!--asof-->2026-12-08<!--/asof-->. Two counts per mode:
 - **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->36<!--/n--> rubric-reviewed
   TauCeti PRs (<!--n:obs.threads_total-->179<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
 - **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->66<!--/n-->
-  reviewed PRs (<!--n:obs.findings_asks-->303<!--/n--> asks; classifier agrees with a hand label on
+  reviewed PRs (<!--n:obs.findings_asks-->304<!--/n--> asks; classifier agrees with a hand label on
   <!--n:obs.gold_agree-->29<!--/n--> of <!--n:obs.gold_n-->40<!--/n--> gold findings, CI <!--n:obs.gold_lo-->57<!--/n-->–<!--n:obs.gold_hi-->84<!--/n-->%).
 
 merge-kit recall is the **dev split**, strict (same declaration and same kind of fix), from
@@ -25,7 +25,7 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | 7 | proof quality (rw chains, detours) | <!--n:profile.tauceti.proof_quality-->16<!--/n--> | <!--n:obs.t.classes.proof_quality.findings-->26<!--/n--> (<!--n:obs.t.classes.proof_quality.prs-->13<!--/n-->) | match (refactoring) | <!--n:mk.dev.per_rubric.proof_quality.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.strict.n-->2<!--/n--> strict, <!--n:mk.dev.per_rubric.proof_quality.lenient.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.lenient.n-->2<!--/n--> lenient |
 | 8 | attribution and PR-body template | <!--n:profile.tauceti.attribution+profile.tauceti.quality_pass-->18<!--/n--> | <!--n:obs.t.classes.attribution.findings-->14<!--/n--> (<!--n:obs.t.classes.attribution.prs-->10<!--/n-->) | match (unverifiable claims) | <!--n:mk.dev.per_rubric.attribution.strict.k+mk.dev.per_rubric.quality_pass.strict.k-->2<!--/n-->/<!--n:mk.dev.per_rubric.attribution.strict.n+mk.dev.per_rubric.quality_pass.strict.n-->2<!--/n--> |
 | 9 | scope (off-target, premature, unrelated hunks) | <!--n:profile.tauceti.scope-->5<!--/n--> | <!--n:obs.t.classes.scope.findings-->12<!--/n--> (<!--n:obs.t.classes.scope.prs-->8<!--/n-->) | match | <!--n:mk.dev.per_rubric.scope.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.scope.strict.n-->1<!--/n--> |
-| 10 | correctness of documented claims | <!--n:profile.tauceti.correctness-->5<!--/n--> | <!--n:obs.t.classes.correctness.findings-->36<!--/n--> (<!--n:obs.t.classes.correctness.prs-->16<!--/n-->) | match | <!--n:mk.dev.per_rubric.correctness.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.correctness.strict.n-->2<!--/n--> |
+| 10 | correctness of documented claims | <!--n:profile.tauceti.correctness-->5<!--/n--> | <!--n:obs.t.classes.correctness.findings-->37<!--/n--> (<!--n:obs.t.classes.correctness.prs-->16<!--/n-->) | match | <!--n:mk.dev.per_rubric.correctness.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.correctness.strict.n-->2<!--/n--> |
 | 11 | symptom fix instead of root cause | – | human repos only | match | not covered |
 | 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->6<!--/n--> (<!--n:obs.t.classes.tests.prs-->3<!--/n-->) | partial | not measured (`necessity`, `provenance` are new) |
 | 13 | CI red when review was requested | – | <!--n:obs.t.classes.ci.findings-->1<!--/n--> (<!--n:obs.t.classes.ci.prs-->1<!--/n-->) | strong | hygiene only (sorry, set_option) |
@@ -108,7 +108,7 @@ others cost rounds. [data:numbers.json#obs-6]
 - **merge-kit.** `scope`: allowed paths, size caps, topic spread, whitespace-only hunks.
 
 ## 10. Correctness of documented claims
-- See TauCeti#1850 above. Most "all asks" in this class (<!--n:obs.t.classes.correctness.findings-obs.t.classes.correctness.ai_rubric-obs.t.classes.correctness.human-->20<!--/n--> of <!--n:obs.t.classes.correctness.findings-->36<!--/n-->) come from AI-assisted roadmap reviews, not code review. Lean checks the statement, not the prose around it. Check documented domains (`q > 0` vs `q ≠ 0`). Not automated.
+- See TauCeti#1850 above. Most "all asks" in this class (<!--n:obs.t.classes.correctness.findings-obs.t.classes.correctness.ai_rubric-obs.t.classes.correctness.human-->20<!--/n--> of <!--n:obs.t.classes.correctness.findings-->37<!--/n-->) come from AI-assisted roadmap reviews, not code review. Lean checks the statement, not the prose around it. Check documented domains (`q > 0` vs `q ≠ 0`). Not automated.
 
 ## 11. Symptom fix instead of root cause
 - **Example.** mpmath#1244: the maintainer asked that `format_digits()` return the prefix and reuse its zero-padding path, instead of patching `format_mpf`. rust-analyzer#22906: restore the lost `#[deprecated]` instead of deleting it. abx#152 and #186 were superseded by the maintainer's own PRs that extended the shared script preparation. [ours:mpmath#1244] [ours:rust-analyzer#22906] [ours:abx#186]
