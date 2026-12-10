@@ -59,8 +59,8 @@ Review style: AI rubric bot (TauCetiReview), one thread per rubric; humans write
 | generality | <!--n:profile.tauceti.generality-->25<!--/n--> |
 | api-design | <!--n:profile.tauceti.api_design-->24<!--/n--> |
 | documentation | <!--n:profile.tauceti.documentation-->22<!--/n--> |
+| placement | <!--n:profile.tauceti.placement-->20<!--/n--> |
 | naming | <!--n:profile.tauceti.naming-->19<!--/n--> |
-| placement | <!--n:profile.tauceti.placement-->19<!--/n--> |
 | proof-quality | <!--n:profile.tauceti.proof_quality-->16<!--/n--> |
 | attribution | <!--n:profile.tauceti.attribution-->9<!--/n--> |
 | quality-pass | <!--n:profile.tauceti.quality_pass-->9<!--/n--> |
@@ -93,7 +93,7 @@ Optional: the author may comment `self-tested` to declare local verification; th
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->31<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->1<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->39<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
+<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->32<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->1<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->40<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
 
 ## Typical rounds
 

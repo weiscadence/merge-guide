@@ -59,8 +59,8 @@ Review style: AI rubric bot (TauCetiReview), one thread per rubric; humans write
 | generality | <!--n:profile.tauceti.generality--><!--/n--> |
 | api-design | <!--n:profile.tauceti.api_design--><!--/n--> |
 | documentation | <!--n:profile.tauceti.documentation--><!--/n--> |
-| naming | <!--n:profile.tauceti.naming--><!--/n--> |
 | placement | <!--n:profile.tauceti.placement--><!--/n--> |
+| naming | <!--n:profile.tauceti.naming--><!--/n--> |
 | proof-quality | <!--n:profile.tauceti.proof_quality--><!--/n--> |
 | attribution | <!--n:profile.tauceti.attribution--><!--/n--> |
 | quality-pass | <!--n:profile.tauceti.quality_pass--><!--/n--> |

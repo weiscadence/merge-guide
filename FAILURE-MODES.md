@@ -1,10 +1,10 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-09<!--/asof-->. Two counts per mode:
-- **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->36<!--/n--> rubric-reviewed
-  TauCeti PRs (<!--n:obs.threads_total-->179<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
-- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->73<!--/n-->
-  reviewed PRs (<!--n:obs.findings_asks-->306<!--/n--> asks; classifier agrees with a hand label on
+Data as of <!--asof-->2026-12-10<!--/asof-->. Two counts per mode:
+- **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->37<!--/n--> rubric-reviewed
+  TauCeti PRs (<!--n:obs.threads_total-->180<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
+- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->74<!--/n-->
+  reviewed PRs (<!--n:obs.findings_asks-->310<!--/n--> asks; classifier agrees with a hand label on
   <!--n:obs.gold_agree-->29<!--/n--> of <!--n:obs.gold_n-->40<!--/n--> gold findings, CI <!--n:obs.gold_lo-->57<!--/n-->–<!--n:obs.gold_hi-->84<!--/n-->%).
 
 merge-kit recall is the **dev split**, strict (same declaration and same kind of fix), from
@@ -20,8 +20,8 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | 2 | API design (public/private, missing simp lemmas) | <!--n:profile.tauceti.api_design-->24<!--/n--> | <!--n:obs.t.classes.api_design.findings-->33<!--/n--> (<!--n:obs.t.classes.api_design.prs-->16<!--/n-->) | none named | <!--n:mk.dev.per_rubric.api_design.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.api_design.strict.n-->6<!--/n--> |
 | 3 | generality (needless hypotheses, wrong base type) | <!--n:profile.tauceti.generality-->25<!--/n--> | <!--n:obs.t.classes.generality.findings-->24<!--/n--> (<!--n:obs.t.classes.generality.prs-->18<!--/n-->) | none named | <!--n:mk.dev.per_rubric.generality.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.generality.strict.n-->5<!--/n--> |
 | 4 | documentation (overclaim, proof mechanics, process talk) | <!--n:profile.tauceti.documentation-->22<!--/n--> | <!--n:obs.t.classes.docs.findings-->48<!--/n--> (<!--n:obs.t.classes.docs.prs-->18<!--/n-->) | match | <!--n:mk.dev.per_rubric.documentation.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.documentation.strict.n-->6<!--/n--> |
-| 5 | naming / namespace | <!--n:profile.tauceti.naming-->19<!--/n--> | <!--n:obs.t.classes.naming.findings-->13<!--/n--> (<!--n:obs.t.classes.naming.prs-->8<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.naming.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.naming.strict.n-->5<!--/n--> |
-| 6 | placement (wrong file, unused imports) | <!--n:profile.tauceti.placement-->19<!--/n--> | <!--n:obs.t.classes.placement.findings-->18<!--/n--> (<!--n:obs.t.classes.placement.prs-->10<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.placement.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.placement.strict.n-->2<!--/n--> |
+| 5 | naming / namespace | <!--n:profile.tauceti.naming-->19<!--/n--> | <!--n:obs.t.classes.naming.findings-->14<!--/n--> (<!--n:obs.t.classes.naming.prs-->9<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.naming.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.naming.strict.n-->5<!--/n--> |
+| 6 | placement (wrong file, unused imports) | <!--n:profile.tauceti.placement-->20<!--/n--> | <!--n:obs.t.classes.placement.findings-->21<!--/n--> (<!--n:obs.t.classes.placement.prs-->11<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.placement.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.placement.strict.n-->2<!--/n--> |
 | 7 | proof quality (rw chains, detours) | <!--n:profile.tauceti.proof_quality-->16<!--/n--> | <!--n:obs.t.classes.proof_quality.findings-->26<!--/n--> (<!--n:obs.t.classes.proof_quality.prs-->13<!--/n-->) | match (refactoring) | <!--n:mk.dev.per_rubric.proof_quality.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.strict.n-->2<!--/n--> strict, <!--n:mk.dev.per_rubric.proof_quality.lenient.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.lenient.n-->2<!--/n--> lenient |
 | 8 | attribution and PR-body template | <!--n:profile.tauceti.attribution+profile.tauceti.quality_pass-->18<!--/n--> | <!--n:obs.t.classes.attribution.findings-->14<!--/n--> (<!--n:obs.t.classes.attribution.prs-->10<!--/n-->) | match (unverifiable claims) | <!--n:mk.dev.per_rubric.attribution.strict.k+mk.dev.per_rubric.quality_pass.strict.k-->2<!--/n-->/<!--n:mk.dev.per_rubric.attribution.strict.n+mk.dev.per_rubric.quality_pass.strict.n-->2<!--/n--> |
 | 9 | scope (off-target, premature, unrelated hunks) | <!--n:profile.tauceti.scope-->5<!--/n--> | <!--n:obs.t.classes.scope.findings-->12<!--/n--> (<!--n:obs.t.classes.scope.prs-->8<!--/n-->) | match | <!--n:mk.dev.per_rubric.scope.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.scope.strict.n-->1<!--/n--> |
@@ -136,7 +136,7 @@ others cost rounds. [data:numbers.json#obs-6]
 
 ## 15. The fix does not answer the ask
 - **Example.** TauCeti#19035 needed many flagged rubric rounds before it closed. [ours:TauCeti#19035]
-- **Data.** <!--n:obs.threads_recurred_loose-->49<!--/n--> of <!--n:obs.threads_total-->179<!--/n--> threads needed a second comment (CI <!--n:obs.recur_loose_lo-->21<!--/n-->–<!--n:obs.recur_loose_hi-->34<!--/n-->%); <!--n:obs.threads_recurred_strict-->8<!--/n--> came back after being marked ✅.
+- **Data.** <!--n:obs.threads_recurred_loose-->49<!--/n--> of <!--n:obs.threads_total-->180<!--/n--> threads needed a second comment (CI <!--n:obs.recur_loose_lo-->21<!--/n-->–<!--n:obs.recur_loose_hi-->34<!--/n-->%); <!--n:obs.threads_recurred_strict-->8<!--/n--> came back after being marked ✅.
 - **Literature.** Agent misalignment with reviewer instructions is a named, rare rejection class (1%); it is larger for us. [lit:https://arxiv.org/abs/2601.15195]
 - **Pre-PR check.** Quote each ask, write the fix next to it, re-read every passing rubric before the push.
 
