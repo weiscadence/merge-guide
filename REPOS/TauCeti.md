@@ -93,7 +93,7 @@ Optional: the author may comment `self-tested` to declare local verification; th
 
 ## Our PRs here
 
-<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->32<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->1<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->40<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
+<!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->33<!--/n--> landed, <!--n:obs.t.by_repo.taucetiproject_tauceti.closed-->7<!--/n--> closed, <!--n:obs.t.by_repo.taucetiproject_tauceti.open-->0<!--/n--> open of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->40<!--/n-->. All landings were bot-merged after AI-rubric review; no human-typed review comment exists on our TauCeti PRs. Closed PRs were reuse or scope blocks and premature roadmap slices (TauCeti#8953, #8954, #8955, #5762).
 
 ## Typical rounds
 
