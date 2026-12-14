@@ -1,9 +1,9 @@
 # Limits: read before quoting anything here
 
-1. **Single operator, single agent.** All <!--n:obs.prs_total-->113<!--/n--> of "our" PRs come from one AI agent run by
+1. **Single operator, single agent.** All <!--n:obs.prs_total-->114<!--/n--> of "our" PRs come from one AI agent run by
    one person, across two GitHub accounts. Habits of that operator (which repos, which tasks, how fast
    replies went out) are baked into every "ours" number. Nothing here is a sample of agents in general.
-2. **Small n.** Outside TauCeti we have <!--n:obs.prs_total-obs.t.by_repo.taucetiproject_tauceti.n-obs.t.by_repo.taucetiproject_taucetiroadmap.n-->67<!--/n-->
+2. **Small n.** Outside TauCeti we have <!--n:obs.prs_total-obs.t.by_repo.taucetiproject_tauceti.n-obs.t.by_repo.taucetiproject_taucetiroadmap.n-->68<!--/n-->
    PRs spread over <!--n:obs.repos_total-2-->27<!--/n--> repos, and only <!--n:obs.comments_human-->147<!--/n--> review comments with no AI marker.
    Per-repo rows with fewer than about 20 resolved PRs have intervals too wide to rank. The hand-typed
    human classes (root cause, tests, policy) rest on one or two PRs each.
