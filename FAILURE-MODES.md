@@ -1,10 +1,10 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-14<!--/asof-->. Two counts per mode:
+Data as of <!--asof-->2026-12-15<!--/asof-->. Two counts per mode:
 - **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->37<!--/n--> rubric-reviewed
   TauCeti PRs (<!--n:obs.threads_total-->180<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
-- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->78<!--/n-->
-  reviewed PRs (<!--n:obs.findings_asks-->385<!--/n--> asks; classifier agrees with a hand label on
+- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->83<!--/n-->
+  reviewed PRs (<!--n:obs.findings_asks-->392<!--/n--> asks; classifier agrees with a hand label on
   <!--n:obs.gold_agree-->29<!--/n--> of <!--n:obs.gold_n-->40<!--/n--> gold findings, CI <!--n:obs.gold_lo-->57<!--/n-->–<!--n:obs.gold_hi-->84<!--/n-->%).
 
 merge-kit recall is the **dev split**, strict (same declaration and same kind of fix), from
@@ -17,10 +17,10 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | rank | mode | TauCeti threads | all asks (PRs) | literature match | merge-kit dev recall |
 |---|---|---|---|---|---|
 | 1 | reuse / duplicate of existing code | <!--n:profile.tauceti.reuse-->26<!--/n--> | <!--n:obs.t.classes.reuse.findings-->55<!--/n--> (<!--n:obs.t.classes.reuse.prs-->23<!--/n-->) | strong | <!--n:mk.dev.per_rubric.reuse.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.reuse.strict.n-->4<!--/n--> strict, <!--n:mk.dev.per_rubric.reuse.lenient.k-->3<!--/n-->/<!--n:mk.dev.per_rubric.reuse.lenient.n-->4<!--/n--> lenient |
-| 2 | API design (public/private, missing simp lemmas) | <!--n:profile.tauceti.api_design-->24<!--/n--> | <!--n:obs.t.classes.api_design.findings-->35<!--/n--> (<!--n:obs.t.classes.api_design.prs-->17<!--/n-->) | none named | <!--n:mk.dev.per_rubric.api_design.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.api_design.strict.n-->6<!--/n--> |
+| 2 | API design (public/private, missing simp lemmas) | <!--n:profile.tauceti.api_design-->24<!--/n--> | <!--n:obs.t.classes.api_design.findings-->36<!--/n--> (<!--n:obs.t.classes.api_design.prs-->18<!--/n-->) | none named | <!--n:mk.dev.per_rubric.api_design.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.api_design.strict.n-->6<!--/n--> |
 | 3 | generality (needless hypotheses, wrong base type) | <!--n:profile.tauceti.generality-->25<!--/n--> | <!--n:obs.t.classes.generality.findings-->35<!--/n--> (<!--n:obs.t.classes.generality.prs-->21<!--/n-->) | none named | <!--n:mk.dev.per_rubric.generality.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.generality.strict.n-->5<!--/n--> |
-| 4 | documentation (overclaim, proof mechanics, process talk) | <!--n:profile.tauceti.documentation-->22<!--/n--> | <!--n:obs.t.classes.docs.findings-->50<!--/n--> (<!--n:obs.t.classes.docs.prs-->19<!--/n-->) | match | <!--n:mk.dev.per_rubric.documentation.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.documentation.strict.n-->6<!--/n--> |
-| 5 | naming / namespace | <!--n:profile.tauceti.naming-->19<!--/n--> | <!--n:obs.t.classes.naming.findings-->16<!--/n--> (<!--n:obs.t.classes.naming.prs-->10<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.naming.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.naming.strict.n-->5<!--/n--> |
+| 4 | documentation (overclaim, proof mechanics, process talk) | <!--n:profile.tauceti.documentation-->22<!--/n--> | <!--n:obs.t.classes.docs.findings-->51<!--/n--> (<!--n:obs.t.classes.docs.prs-->20<!--/n-->) | match | <!--n:mk.dev.per_rubric.documentation.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.documentation.strict.n-->6<!--/n--> |
+| 5 | naming / namespace | <!--n:profile.tauceti.naming-->19<!--/n--> | <!--n:obs.t.classes.naming.findings-->17<!--/n--> (<!--n:obs.t.classes.naming.prs-->10<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.naming.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.naming.strict.n-->5<!--/n--> |
 | 6 | placement (wrong file, unused imports) | <!--n:profile.tauceti.placement-->20<!--/n--> | <!--n:obs.t.classes.placement.findings-->35<!--/n--> (<!--n:obs.t.classes.placement.prs-->13<!--/n-->) | match (style) | <!--n:mk.dev.per_rubric.placement.strict.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.placement.strict.n-->2<!--/n--> |
 | 7 | proof quality (rw chains, detours) | <!--n:profile.tauceti.proof_quality-->16<!--/n--> | <!--n:obs.t.classes.proof_quality.findings-->26<!--/n--> (<!--n:obs.t.classes.proof_quality.prs-->13<!--/n-->) | match (refactoring) | <!--n:mk.dev.per_rubric.proof_quality.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.strict.n-->2<!--/n--> strict, <!--n:mk.dev.per_rubric.proof_quality.lenient.k-->1<!--/n-->/<!--n:mk.dev.per_rubric.proof_quality.lenient.n-->2<!--/n--> lenient |
 | 8 | attribution and PR-body template | <!--n:profile.tauceti.attribution+profile.tauceti.quality_pass-->18<!--/n--> | <!--n:obs.t.classes.attribution.findings-->20<!--/n--> (<!--n:obs.t.classes.attribution.prs-->11<!--/n-->) | match (unverifiable claims) | <!--n:mk.dev.per_rubric.attribution.strict.k+mk.dev.per_rubric.quality_pass.strict.k-->2<!--/n-->/<!--n:mk.dev.per_rubric.attribution.strict.n+mk.dev.per_rubric.quality_pass.strict.n-->2<!--/n--> |
@@ -28,8 +28,8 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | 10 | correctness of documented claims | <!--n:profile.tauceti.correctness-->5<!--/n--> | <!--n:obs.t.classes.correctness.findings-->40<!--/n--> (<!--n:obs.t.classes.correctness.prs-->18<!--/n-->) | match | <!--n:mk.dev.per_rubric.correctness.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.correctness.strict.n-->2<!--/n--> |
 | 11 | symptom fix instead of root cause | – | human repos only | match | not covered |
 | 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->6<!--/n--> (<!--n:obs.t.classes.tests.prs-->3<!--/n-->) | partial | not measured (`necessity`, `provenance` are new) |
-| 13 | CI red when review was requested | – | <!--n:obs.t.classes.ci.findings-->1<!--/n--> (<!--n:obs.t.classes.ci.prs-->1<!--/n-->) | strong | hygiene only (sorry, set_option) |
-| 14 | AI-policy violation | – | <!--n:obs.t.classes.policy.findings-->5<!--/n--> (<!--n:obs.t.classes.policy.prs-->3<!--/n-->) | match (rare, severe) | disclosure regex; `core_surface` (new, not measured) |
+| 13 | CI red when review was requested | – | <!--n:obs.t.classes.ci.findings-->3<!--/n--> (<!--n:obs.t.classes.ci.prs-->3<!--/n-->) | strong | hygiene only (sorry, set_option) |
+| 14 | AI-policy violation | – | <!--n:obs.t.classes.policy.findings-->7<!--/n--> (<!--n:obs.t.classes.policy.prs-->5<!--/n-->) | match (rare, severe) | disclosure regex; `core_surface` (new, not measured) |
 | 15 | fix does not answer the ask (re-raised thread) | <!--n:obs.threads_recurred_loose-->49<!--/n--> re-raised | – | match, larger for us | not covered |
 
 Ranks 1–10 come from the TauCeti rubric data, which is most of our review volume. Ranks 11–15 come
