@@ -1,10 +1,10 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-17<!--/asof-->. Two counts per mode:
+Data as of <!--asof-->2026-12-20<!--/asof-->. Two counts per mode:
 - **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->37<!--/n--> rubric-reviewed
   TauCeti PRs (<!--n:obs.threads_total-->180<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
-- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->83<!--/n-->
-  reviewed PRs (<!--n:obs.findings_asks-->392<!--/n--> asks; classifier agrees with a hand label on
+- **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->84<!--/n-->
+  reviewed PRs (<!--n:obs.findings_asks-->393<!--/n--> asks; classifier agrees with a hand label on
   <!--n:obs.gold_agree-->29<!--/n--> of <!--n:obs.gold_n-->40<!--/n--> gold findings, CI <!--n:obs.gold_lo-->57<!--/n-->–<!--n:obs.gold_hi-->84<!--/n-->%).
 
 merge-kit recall is the **dev split**, strict (same declaration and same kind of fix), from
@@ -27,7 +27,7 @@ are undercounted (see [LIMITS.md](LIMITS.md)).
 | 9 | scope (off-target, premature, unrelated hunks) | <!--n:profile.tauceti.scope-->5<!--/n--> | <!--n:obs.t.classes.scope.findings-->12<!--/n--> (<!--n:obs.t.classes.scope.prs-->8<!--/n-->) | match | <!--n:mk.dev.per_rubric.scope.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.scope.strict.n-->1<!--/n--> |
 | 10 | correctness of documented claims | <!--n:profile.tauceti.correctness-->5<!--/n--> | <!--n:obs.t.classes.correctness.findings-->40<!--/n--> (<!--n:obs.t.classes.correctness.prs-->18<!--/n-->) | match | <!--n:mk.dev.per_rubric.correctness.strict.k-->0<!--/n-->/<!--n:mk.dev.per_rubric.correctness.strict.n-->2<!--/n--> |
 | 11 | symptom fix instead of root cause | – | human repos only | match | not covered |
-| 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->6<!--/n--> (<!--n:obs.t.classes.tests.prs-->3<!--/n-->) | partial | not measured (`necessity`, `provenance` are new) |
+| 12 | tests in the wrong place, or tests that do not bite | – | <!--n:obs.t.classes.tests.findings-->7<!--/n--> (<!--n:obs.t.classes.tests.prs-->4<!--/n-->) | partial | not measured (`necessity`, `provenance` are new) |
 | 13 | CI red when review was requested | – | <!--n:obs.t.classes.ci.findings-->3<!--/n--> (<!--n:obs.t.classes.ci.prs-->3<!--/n-->) | strong | hygiene only (sorry, set_option) |
 | 14 | AI-policy violation | – | <!--n:obs.t.classes.policy.findings-->7<!--/n--> (<!--n:obs.t.classes.policy.prs-->5<!--/n-->) | match (rare, severe) | disclosure regex; `core_surface` (new, not measured) |
 | 15 | fix does not answer the ask (re-raised thread) | <!--n:obs.threads_recurred_loose-->49<!--/n--> re-raised | – | match, larger for us | not covered |
