@@ -1,6 +1,6 @@
 # Failure modes: what agents get wrong, ranked
 
-Data as of <!--asof-->2026-12-20<!--/asof-->. Two counts per mode:
+Data as of <!--asof-->2026-12-21<!--/asof-->. Two counts per mode:
 - **TauCeti threads**: distinct PR × rubric threads on our <!--n:obs.reviewer_prs-->37<!--/n--> rubric-reviewed
   TauCeti PRs (<!--n:obs.threads_total-->180<!--/n--> threads). Source: the merge-kit TauCeti profile, built from the review harvest.
 - **All asks**: findings classified by the observatory keyword classifier over all <!--n:obs.prs_reviewed-->84<!--/n-->

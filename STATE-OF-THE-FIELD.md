@@ -1,6 +1,6 @@
 # State of the field: how AI contributes to formal mathematics (late 2026)
 
-Data as of <!--asof-->2026-12-20<!--/asof-->. Three evidence layers, weakest claims flagged inline:
+Data as of <!--asof-->2026-12-21<!--/asof-->. Three evidence layers, weakest claims flagged inline:
 
 - **Literature**: large studies of agent PRs on GitHub, nearly all general code, mostly 2025 data.
 - **Field sample**: <!--n:field.n_rows-->1496<!--/n--> PRs by other people in seven repos (TauCeti, mathlib4,
@@ -152,9 +152,9 @@ is a floor; on TauCeti almost every review comment is engine output.
 
 ## 3. Our own PRs, for scale
 
-<!--n:obs.prs_total-->114<!--/n--> PRs: <!--n:obs.prs_landed-->67<!--/n--> landed, <!--n:obs.prs_closed-->15<!--/n--> closed,
-<!--n:obs.prs_open-->32<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->82%<!--/n-->
-(95% CI <!--n:obs.merge_rate_lo-->72<!--/n-->–<!--n:obs.merge_rate_hi-->89<!--/n-->%). TauCeti
+<!--n:obs.prs_total-->114<!--/n--> PRs: <!--n:obs.prs_landed-->69<!--/n--> landed, <!--n:obs.prs_closed-->15<!--/n--> closed,
+<!--n:obs.prs_open-->30<!--/n--> open; merge rate <!--n:obs.prs_landed/(obs.prs_landed+obs.prs_closed)%-->82%<!--/n-->
+(95% CI <!--n:obs.merge_rate_lo-->73<!--/n-->–<!--n:obs.merge_rate_hi-->89<!--/n-->%). TauCeti
 <!--n:obs.t.by_repo.taucetiproject_tauceti.landed-->33<!--/n--> landed of <!--n:obs.t.by_repo.taucetiproject_tauceti.n-->40<!--/n-->.
 Of <!--n:obs.comments_total-->589<!--/n--> review comments, <!--n:obs.comments_human-->157<!--/n--> carry no AI marker
 (<!--n:obs.comments_human/obs.comments_total%-->27%<!--/n-->), and none of those are on TauCeti.
